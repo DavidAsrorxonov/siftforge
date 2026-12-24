@@ -1,0 +1,391 @@
+.demo {
+  margin: clamp(36px, 5vw, 54px) auto 0;
+  max-width: 960px;
+  box-shadow: 0 20px 80px var(--shadow);
+  text-align: left;
+  font-size: 14px;
+}
+.controls,
+.caption,
+.caption code,
+.controls button,
+.card {
+  display: flex;
+  align-items: center;
+}
+.controls,
+.caption {
+  gap: 8px;
+  padding: 16px 24px;
+}
+.controls {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+.controls button {
+  gap: 8px;
+  justify-content: center;
+  height: 38px;
+  padding: 0 16px;
+  font-weight: 500;
+  border-radius: 10px;
+  color: var(--muted);
+}
+.controls button:last-of-type {
+  margin-left: auto;
+  width: 38px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.controls button:hover {
+  color: var(--ink);
+  background: var(--line);
+}
+.controls button[aria-pressed="true"] {
+  color: var(--mint);
+  background: var(--mist);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mint) 17%, transparent);
+}
+.progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  transform-origin: left;
+  background: linear-gradient(90deg, transparent, var(--mint));
+}
+.canvas {
+  --card-width: 28%;
+  --card-height: 72px;
+  --hub: 84px;
+  position: relative;
+  isolation: isolate;
+  padding: 42px 6% 52px;
+  background:
+    radial-gradient(ellipse at 50% 54%, var(--mist), transparent 64%), var(--bg);
+}
+.canvas:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(var(--muted) 0.7px, transparent 1px) center/16px
+    16px;
+  mask-image: radial-gradient(ellipse, black, transparent 90%);
+  opacity: 0.28;
+}
+.labels,
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.labels {
+  color: var(--muted);
+  font: 13px var(--font-geist-mono);
+  margin-bottom: 18px;
+}
+.labels span,
+.card {
+  width: var(--card-width);
+}
+.map {
+  position: relative;
+  display: grid;
+  gap: 20px;
+}
+.paths {
+  position: absolute;
+  top: calc(var(--card-height) / 2);
+  left: var(--card-width);
+  width: calc(100% - 2 * var(--card-width));
+  height: calc(100% - var(--card-height));
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+}
+.blue {
+  --tone: #72bdff;
+}
+.purple {
+  --tone: #bb9cff;
+}
+.gold {
+  --tone: #ffc269;
+}
+:global([data-theme="light"]) .blue {
+  --tone: #237dcd;
+}
+:global([data-theme="light"]) .purple {
+  --tone: #8653d6;
+}
+:global([data-theme="light"]) .gold {
+  --tone: #c17507;
+}
+.paths g {
+  stroke: var(--tone);
+}
+.pulse {
+  filter: drop-shadow(0 0 1px var(--tone));
+}
+.forge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--hub);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 26%;
+  border: 1px solid color-mix(in srgb, var(--mint) 52%, var(--line));
+  background: linear-gradient(140deg, var(--mist), transparent), var(--panel);
+  box-shadow:
+    0 0 0 6px var(--mist),
+    0 0 50px var(--mist),
+    0 6px 16px var(--shadow),
+    inset 0 0 16px var(--mist);
+}
+.forge svg {
+  width: 54%;
+}
+.forge:before,
+.forge:after {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  border: 1px solid color-mix(in srgb, var(--mint) 15%, transparent);
+  border-radius: 50%;
+}
+.forge:after {
+  inset: -60%;
+  opacity: 0.45;
+}
+.card {
+  position: relative;
+  padding-inline: 16px;
+  height: var(--card-height);
+  gap: 12px;
+  border: 1px solid color-mix(in srgb, var(--ink) 11%, var(--panel));
+  border-radius: 14px;
+  box-shadow: 0 5px 14px var(--shadow);
+  background:
+    linear-gradient(
+      115deg,
+      color-mix(in srgb, var(--tone) 5%, transparent),
+      transparent
+    ),
+    var(--panel);
+  transition:
+    opacity 0.28s,
+    border-color 0.28s,
+    box-shadow 0.28s;
+}
+.card strong,
+.card small {
+  display: block;
+}
+.card strong {
+  font-weight: 550;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+.card small {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.card:after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow: 0 0 10px var(--tone);
+}
+.card:last-child:after {
+  left: -4px;
+}
+.badge {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--tone) 13%, transparent);
+  color: var(--tone);
+}
+.folder {
+  position: relative;
+  width: 32px;
+  height: 21px;
+  margin: 4px 2px 0;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--tone) 65%, black);
+  transition: transform 0.35s;
+}
+.folder:before,
+.folder:after {
+  content: "";
+  position: absolute;
+}
+.folder:before {
+  top: -4px;
+  width: 49%;
+  height: 6px;
+  left: 0;
+  border-radius: 4px 4px 0 0;
+  background: inherit;
+}
+.folder:after {
+  inset: 3px 0 0;
+  border-radius: 3px 3px 4px 4px;
+  background: linear-gradient(
+    color-mix(in srgb, var(--tone) 70%, white),
+    var(--tone)
+  );
+  box-shadow: inset 0 1px 1px #ffffff60;
+}
+.card[data-filled="true"] {
+  border-color: color-mix(in srgb, var(--tone) 45%, var(--line));
+  box-shadow: 0 0 22px color-mix(in srgb, var(--tone) 10%, transparent);
+}
+.card[data-filled="true"] .folder {
+  transform: translateY(-2px) rotate(-6deg);
+}
+.card[data-inactive="true"] {
+  box-shadow: none;
+  background: var(--bg);
+  color: var(--muted);
+}
+.card[data-inactive="true"] .badge {
+  color: var(--muted);
+  background: var(--line);
+}
+.check {
+  margin-left: auto;
+  color: var(--mint);
+}
+.caption {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-block: 20px;
+}
+.caption span {
+  color: var(--muted);
+}
+.caption code {
+  gap: 10px;
+}
+.caption svg {
+  color: var(--mint);
+}
+@media (max-width: 900px) {
+  .canvas {
+    --hub: 68px;
+    --card-width: 31%;
+    padding: 32px 4%;
+  }
+  .card {
+    padding-inline: 12px;
+    gap: 9px;
+  }
+  .check {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .canvas {
+    --hub: 48px;
+    --card-width: 34%;
+    --card-height: 64px;
+    padding: 28px 4%;
+  }
+  .controls,
+  .caption {
+    padding: 12px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .caption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 16px;
+  }
+  .controls button {
+    padding-inline: 9px;
+    gap: 6px;
+  }
+  .card {
+    padding-inline: 8px;
+    gap: 6px;
+    border-radius: 10px;
+  }
+  .card strong,
+  .labels {
+    font-size: 12px;
+  }
+  .card small {
+    font-size: 10px;
+  }
+  .badge {
+    width: 24px;
+    height: 26px;
+    border-radius: 6px;
+  }
+  .badge svg {
+    width: 15px;
+  }
+  .folder {
+    width: 22px;
+    height: 15px;
+    margin-inline: 1px;
+  }
+}
+@media (max-width: 510px) {
+  .controls button[aria-pressed] svg {
+    display: none;
+  }
+  .canvas {
+    --card-height: 90px;
+    --hub: clamp(36px, 10vw, 48px);
+  }
+  .map {
+    gap: 12px;
+  }
+  .card {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 5px;
+    padding: 0;
+  }
+  .labels {
+    text-align: center;
+    font-size: 11px;
+  }
+  .badge {
+    width: 28px;
+    height: 28px;
+  }
+  .folder {
+    margin-block: 6px 4px;
+  }
+  .card small {
+    margin: 0;
+  }
+  .forge:after {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    display: none;
+  }
+}

@@ -1,5 +1,10 @@
-export function Mark({ hero = false }: { hero?: boolean }) {
-  const id = hero ? "hero" : "brand";
+export function Mark({
+  hero = false,
+  id = hero ? "hero" : "brand",
+}: {
+  hero?: boolean;
+  id?: string;
+}) {
   return (
     <svg
       className={hero ? "hero-mark" : "mark"}
